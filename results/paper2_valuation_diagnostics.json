@@ -1,0 +1,174 @@
+{
+ "plan": "docs/plans/paper2_U_valuation_market_deployment.md",
+ "plan_sha256": "a1d68ab87c38971947380c8194b202ebfcd9ee9dc7afd7fcc3b44d97cc63f450",
+ "games": 6056,
+ "rotation_rows": 178421,
+ "note": "One model per feature, least squares on the whole sample with the two controls the paper uses. These are diagnostics of what each feature measures, not out-of-sample contrasts; the paper's estimates are elsewhere. \"rot\" is the same valuation summed over every reference-rotation player, present and absent alike, so it carries no absence information.",
+ "min_corr": 0.5,
+ "survival_floor": 0.25,
+ "per_minute_negative_share": {
+  "base": 0.0,
+  "rep": 0.2483,
+  "imp": 0.6039
+ },
+ "per_minute_coverage": {
+  "base": 1.0,
+  "rep": 0.9997,
+  "imp": 1.0
+ },
+ "spread": {
+  "base": {
+   "sd_F1": 22.258,
+   "sd_F2": 22.432
+  },
+  "rep": {
+   "sd_F1": 8.656,
+   "sd_F2": 9.728
+  },
+  "imp": {
+   "sd_F1": 8.899,
+   "sd_F2": 12.263
+  }
+ },
+ "valuations": {
+  "base": {
+   "label": "minutes times per-minute efficiency",
+   "F1": {
+    "feature": "F1_base",
+    "reference": "F1_base",
+    "coefficient": -0.1087,
+    "reference_coefficient": -0.1087,
+    "corr_reference": 1.0,
+    "corr_control": -0.2103,
+    "rotation": "rot_base",
+    "coefficient_given_rotation": -0.1123,
+    "corr_rotation": -0.0537,
+    "rotation_corr_outcome": 0.2462,
+    "share_of_coefficient_surviving_rotation": 1.0331
+   },
+   "F2": {
+    "feature": "F2_base",
+    "reference": "F2_base",
+    "coefficient": -0.1268,
+    "reference_coefficient": -0.1268,
+    "corr_reference": 1.0,
+    "corr_control": -0.255,
+    "rotation": "rot_base",
+    "coefficient_given_rotation": -0.1318,
+    "corr_rotation": -0.0609,
+    "rotation_corr_outcome": 0.2462,
+    "share_of_coefficient_surviving_rotation": 1.0394
+   },
+   "is_revaluation_F1": true,
+   "is_revaluation_F2": true
+  },
+  "rep": {
+   "label": "minutes times efficiency over a replacement level",
+   "F1": {
+    "feature": "F1_rep",
+    "reference": "F1_base",
+    "coefficient": -0.2487,
+    "reference_coefficient": -0.1087,
+    "corr_reference": 0.8915,
+    "corr_control": -0.1363,
+    "rotation": "rot_rep",
+    "coefficient_given_rotation": -0.2891,
+    "corr_rotation": 0.1253,
+    "rotation_corr_outcome": 0.2462,
+    "share_of_coefficient_surviving_rotation": 1.1624
+   },
+   "F2": {
+    "feature": "F2_rep",
+    "reference": "F2_base",
+    "coefficient": -0.2464,
+    "reference_coefficient": -0.1268,
+    "corr_reference": 0.8626,
+    "corr_control": -0.1266,
+    "rotation": "rot_rep",
+    "coefficient_given_rotation": -0.3078,
+    "corr_rotation": 0.2023,
+    "rotation_corr_outcome": 0.2462,
+    "share_of_coefficient_surviving_rotation": 1.2492
+   },
+   "is_revaluation_F1": true,
+   "is_revaluation_F2": true
+  },
+  "imp": {
+   "label": "minutes times per-minute plus-minus",
+   "F1": {
+    "feature": "F1_imp",
+    "reference": "F1_base",
+    "coefficient": 0.1461,
+    "reference_coefficient": -0.1087,
+    "corr_reference": -0.0279,
+    "corr_control": 0.4688,
+    "rotation": "rot_imp",
+    "coefficient_given_rotation": -0.0049,
+    "corr_rotation": 0.641,
+    "rotation_corr_outcome": 0.3877,
+    "share_of_coefficient_surviving_rotation": 0.0335
+   },
+   "F2": {
+    "feature": "F2_imp",
+    "reference": "F2_base",
+    "coefficient": 0.0691,
+    "reference_coefficient": -0.1268,
+    "corr_reference": -0.0489,
+    "corr_control": 0.5135,
+    "rotation": "rot_imp",
+    "coefficient_given_rotation": -0.1013,
+    "corr_rotation": 0.7172,
+    "rotation_corr_outcome": 0.3877,
+    "share_of_coefficient_surviving_rotation": 1.466
+   },
+   "is_revaluation_F1": false,
+   "is_revaluation_F2": false
+  }
+ },
+ "cross_control": {
+  "base": {
+   "feature": "F1_base",
+   "reference": "F1_base",
+   "coefficient": -0.1087,
+   "reference_coefficient": -0.1087,
+   "corr_reference": 1.0,
+   "corr_control": -0.2103,
+   "rotation": "rot_imp",
+   "coefficient_given_rotation": -0.1126,
+   "corr_rotation": -0.1545,
+   "rotation_corr_outcome": 0.3877,
+   "share_of_coefficient_surviving_rotation": 1.0359
+  },
+  "rep": {
+   "feature": "F1_rep",
+   "reference": "F1_base",
+   "coefficient": -0.2487,
+   "reference_coefficient": -0.1087,
+   "corr_reference": 0.8915,
+   "corr_control": -0.1363,
+   "rotation": "rot_imp",
+   "coefficient_given_rotation": -0.2796,
+   "corr_rotation": -0.0554,
+   "rotation_corr_outcome": 0.3877,
+   "share_of_coefficient_surviving_rotation": 1.1242
+  },
+  "imp": {
+   "feature": "F1_imp",
+   "reference": "F1_base",
+   "coefficient": 0.1461,
+   "reference_coefficient": -0.1087,
+   "corr_reference": -0.0279,
+   "corr_control": 0.4688,
+   "rotation": "rot_imp",
+   "coefficient_given_rotation": -0.0049,
+   "corr_rotation": 0.641,
+   "rotation_corr_outcome": 0.3877,
+   "share_of_coefficient_surviving_rotation": 0.0335
+  }
+ },
+ "rule_verdicts": {
+  "U-a: the replacement-level feature is a revaluation of the published one": true,
+  "U-a detail: corr at or above the floor": true,
+  "U-a detail: the same fitted sign": true
+ }
+}

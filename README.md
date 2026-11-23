@@ -259,6 +259,7 @@ Every number in the paper is generated from a file in `results/`. The main ones:
 | Put-back tests | `paper2_mechanism4.json` | `contrasts_vs_F1_headline`, `contrasts_vs_F2` |
 | What the retrospective filter excludes | `paper2_putback_counts.json` | `all_bench_games` |
 | Plus-minus valuation | `paper2_impact_valuation.json` | `estimates` |
+| Why the plus-minus feature is not an interchangeable valuation | `paper2_valuation_diagnostics.json` | `valuations.imp.F1` -- `corr_reference`, `coefficient`, `coefficient_given_rotation`, `share_of_coefficient_surviving_rotation`; `cross_control` |
 | Without the 240-minute rescaling | `paper2_valuation_robustness.json` | `estimates` |
 | Model grid, deployment gap | `paper2_models.json`, `paper2_models_extra.json` | `A_main`, `B_five_seasons` |
 | Deployment gap, pooled over four holdouts | `paper2_deployment_pooled.json` | `feature_sets`; the reported interval is `designs.home_season_cluster` |
