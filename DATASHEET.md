@@ -316,7 +316,9 @@ Agreement (results/paper2_public_path.md):
 
 ## 7. Maintenance
 - **Contact:** [anonymised for review].
-- **Errors:** reported via GitHub issues; fixes are released as new Zenodo versions.
+- **Errors:** during blind review, through the reviewing system, since the mirror is read-only and
+  naming a tracker would point at the authors; the repository's issue tracker and a versioned
+  archive with a DOI open at camera-ready.
 - **2026-27:** a prospective extension, collected in real time, is planned; it depends on the authors' capacity.
 - **Source changes:** if the NBA moves or removes the PDFs, the SHA-256 list still identifies the exact files for
   anyone holding copies.
