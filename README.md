@@ -95,7 +95,7 @@ Nothing here is fetched from ESPN or from stats.nba.com.
 | `src/` | The project modules the published scripts import, copied verbatim: bootstrap designs, the two build paths' alignment and paired contrast, the join between them, the cutoff encoding, and the rolling per-status sit-out rates the all-status encoding weights a report with. |
 | `docs/plans/` | The plans those scripts were run to, each pinned by hash inside the script. Plans M and O also govern two analyses whose scripts belong to the main build and are not here: the baseline ladder of plan M4, read under the one-sample rule of plan O5, whose results are in `results/paper2_ladder_example.json`. |
 | `DATASHEET.md` | Datasheet (Gebru et al., 2021). |
-| `croissant.json` | Croissant 1.0 metadata for the two released data tables (validated with `mlcroissant`). |
+| `croissant.json` | Croissant 1.0 metadata for the two released data tables, with the twelve Responsible AI fields (collection, raw sources, time frame, missing data, preprocessing, use cases, biases, limitations, personal and sensitive information, social impact, collection type, maintenance). Validated with `mlcroissant`: it loads with no error or warning and both record sets read from the CSVs. |
 | `requirements.txt` | Pinned environment. |
 
 **Columns of `data/bench_games_public.csv`:** NBA game id, date, home and away teams, final margin; recent-form and

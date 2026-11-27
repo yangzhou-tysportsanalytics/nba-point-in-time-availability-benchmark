@@ -1,7 +1,9 @@
 # Datasheet: Point-in-Time NBA Player Availability (PIT-Avail), 2021-22 to 2025-26
 
-Format follows Gebru et al., "Datasheets for Datasets" (CACM 2021). Version 1.1 (2026-09-24). Version 1.1 syncs the counts and the paper title to the build on the complete
-report series and corrects three numbers carried over from the 4,283-file subset.
+Format follows Gebru et al., "Datasheets for Datasets" (CACM 2021). Version 1.2 (2026-11-27). Version 1.1 synced the counts and the paper title to the build on the complete
+report series and corrected three numbers carried over from the 4,283-file subset. Version 1.2 states
+which files the release holds and rewrites a note that discussed a rebuild output as though a reader had
+it; no number changed.
 Plans and audit reports cited below are in the project repository.
 
 ## 1. Motivation
@@ -28,12 +30,21 @@ paper "Who Was Really Out? A Point-in-Time NBA Availability Benchmark, and What 
    - the report used and its printed time;
    - which cutoff applied;
    - whether any report was available (`no_report`).
+
+   This level is **not redistributed**. The rebuild writes it locally (section 6).
 3. **Player-team-game.** Rows (237,944 in the main build) record:
    - the approximate roster at the cutoff and the reference minutes;
    - the pregame status and reason class at the 6-hour and 90-minute cutoffs;
    - post-game fields, all prefixed `post_`.
 
    This level is **not redistributed**. Users rebuild it locally (section 6).
+
+**What is distributed.** Two tables: `data/bench_games_public.csv`, the game level above, and
+`data/status_table_public.csv`, pregame status against whether the player played, over 2023-24 to
+2025-26. Levels 2 and 3 are not distributed. A rebuild writes them, with the roster and
+reference-player tables, into `league/public/out/` (`league/scripts/rebuild.py`; section 6). The source
+inventories with the SHA-256 hash of every file read are `league/public/sources.csv` and
+`league/public/sources_late_window.csv`.
 
 **Timing label.** Every field carries one of `key`, `pregame`, `postgame` or `meta`
 (`DATA_DICTIONARY.md`). Pregame fields use only information available before the cutoff.
@@ -90,10 +101,12 @@ paper "Who Was Really Out? A Point-in-Time NBA Availability Benchmark, and What 
 - **ESPN embedded injury field.** ESPN game pages embed an injury field that is a snapshot taken when the page is
   fetched, not a pregame record. It must not be used as a pregame feature (results/paper2_embedded.md).
 
-**Two ways to select the strict six-hour sample, and how far they differ.** `team_games_public.csv`
-carries a `variant` column recording which report a team-game's status was finally taken from, `6h` or
-`90m`. That is not the same test as the six-hour rule the analyses apply, which re-reads the parsed report
-rows for a submitted block from both teams at the six-hour mark and then drops the games flagged
+**Two ways to select the strict six-hour sample, and how far they differ.** This note is for whoever
+rebuilds the data, and not about a distributed file. The rebuild writes
+`league/public/out/team_games_public.csv`, whose `variant` column records which report a team-game's
+status was finally taken from, `6h` or `90m`. Filtering on that column is not the same test as the
+six-hour rule the analyses apply, which re-reads the parsed report rows for a submitted block from both
+teams at the six-hour mark and then drops the games flagged
 `any_block_missing` (`league/scripts/cutoff_curve.py`, `league/scripts/cutoff_f7_public.py`). On this build
 the released rule keeps 5,158 games over the five seasons and 4,117 of them in a holdout season; filtering
 on `variant == '6h'` for both teams keeps 5,154 and 4,115. Four games apart, two of them in a holdout. The

@@ -17,6 +17,7 @@
    "@id": "cr:dataType",
    "@type": "@vocab"
   },
+  "equivalentProperty": "cr:equivalentProperty",
   "examples": {
    "@id": "cr:examples",
    "@type": "@json"
@@ -25,6 +26,7 @@
   "field": "cr:field",
   "fileObject": "cr:fileObject",
   "fileProperty": "cr:fileProperty",
+  "fileSet": "cr:fileSet",
   "format": "cr:format",
   "includes": "cr:includes",
   "isLiveDataset": "cr:isLiveDataset",
@@ -38,6 +40,7 @@
   "regex": "cr:regex",
   "repeated": "cr:repeated",
   "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
   "separator": "cr:separator",
   "source": "cr:source",
   "subField": "cr:subField",
@@ -67,9 +70,18 @@
   "sports forecasting",
   "benchmark"
  ],
- "rai:dataCollection": "Official NBA injury-report PDFs (league public URL, SHA-256 listed) and a CC0 Kaggle box-score dataset (version 515).",
+ "rai:dataCollection": "Official NBA injury-report PDFs (league public URL, SHA-256 listed) and a CC0 Kaggle box-score dataset (version 515). The released tables cover the regular seasons 2021-22 through 2025-26; the status table covers 2023-24 through 2025-26.",
  "rai:dataLimitations": "Rosters approximate (box appearances only in the public build); some games missing from the box-score source; no betting lines; leaky columns are post-game or look-ahead by construction and must not be used as pregame features.",
  "rai:personalSensitiveInformation": "Injury reasons published by the league about professional players; no private data added.",
+ "rai:dataCollectionType": "Others. Public documents retrieved by an automated collector (the league's own injury-report PDFs) together with a CC0 third-party box-score dataset; the released columns are computations over them. Nothing is synthetic, and no human annotation was commissioned.",
+ "rai:dataCollectionRawData": "Official NBA injury-report PDFs, retrieved with their first-retrieval times, and a CC0 Kaggle box-score dataset (version 515) for participation and final margins. The PDFs are not redistributed; the identifier and SHA-256 hash of every file read are released in league/public/sources.csv and league/public/sources_late_window.csv, so a rebuilder can fetch them and verify that they are the same files.",
+ "rai:dataCollectionTimeFrame": "2021-10-19/2026-04-12",
+ "rai:dataCollectionMissingData": "98 team-games have no report at either cutoff. Games where either team's block is missing at the chosen cutoff carry any_block_missing, so they can be dropped. The public build has 6,146 of the main build's 6,153 games: the box-score source lacks 5 rescheduled 2024-25 games and 2 more have no box score.",
+ "rai:dataPreprocessingProtocol": "Report PDFs are parsed into one row per listed player per report, carrying the status and the time printed on the report. A team-game takes the report printed last before its cutoff, six hours before tip-off, or 90 minutes where no six-hour report exists. An absent player is charged his reference minutes, his share of the team's 240 minutes over recent games, times his box-score efficiency per minute before the cutoff; a team-game's feature is the home total minus the away total. The released columns are those differences: F1 reads the report as it stood at the cutoff, F2 to F4 read information that was not available then.",
+ "rai:dataUseCases": "Intended for testing whether a forecasting pipeline uses only information available at its decision time. The compliant column F1 and the leaky columns F2 to F4 differ only in what they say about availability, so a model scored on both shows how much of its measured accuracy came from information it would not have had. Not intended for inference about any individual's health, and not for betting advice: the released tables carry no betting lines.",
+ "rai:dataBiases": "The public build approximates each roster from box-score appearances with no transaction log, so a player who has left a team stays on its roster until he appears for another team. That raises the leaky F2 feature relative to the main build by about 0.3 to 0.5 \"did not play\" rotation players per team-game, and the share of not-listed players who played reads 58.9% here against 70.6% in the main build. Minutes in the box-score source are whole numbers before 2024-25. Coverage is one league and five seasons, and the accompanying estimates vary across seasons, so a figure estimated on one season need not carry to another.",
+ "rai:dataSocialImpact": "The tables hold health-related statuses that the league itself publishes about professional athletes. No private information is added, and the player level, which names individuals, is not distributed. The foreseeable misuses are treating these columns as medical information about an individual, and using the leaky columns as though they had been available before tip-off, which overstates what a forecast can do. Both are stated in the datasheet and in the field-level timing labels.",
+ "rai:dataReleaseMaintenancePlan": "Version 1.0.0 of the tables, released with the datasheet, the data dictionary, the source inventories, and the code and tests that rebuild them. ANALYSIS_HISTORY.md records what was planned before each result was known. During blind review the repository is served through an anonymised mirror; a permanent archive with a DOI is deposited on acceptance.",
  "distribution": [
   {
    "@type": "cr:FileObject",
