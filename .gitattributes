@@ -5,3 +5,8 @@
 # cloning this repository on 2026-10-21, where all three plans hashed to values none of the scripts expect.
 # These paths are therefore never converted, in either direction.
 docs/plans/*.md -text
+
+# The released tables' SHA-256 are declared in croissant.json and in the datasheet, and the hash a
+# reader checks has to be the same on every platform. These are therefore never converted either, so a
+# clone on Windows holds the same bytes that GitHub and the review mirror serve.
+data/*.csv -text

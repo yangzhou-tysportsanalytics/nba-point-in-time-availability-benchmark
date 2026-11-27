@@ -6,6 +6,7 @@
   "cr": "http://mlcommons.org/croissant/",
   "rai": "http://mlcommons.org/croissant/RAI/",
   "dct": "http://purl.org/dc/terms/",
+  "prov": "http://www.w3.org/ns/prov#",
   "citeAs": "cr:citeAs",
   "column": "cr:column",
   "conformsTo": "dct:conformsTo",
@@ -47,7 +48,7 @@
   "transform": "cr:transform"
  },
  "@type": "sc:Dataset",
- "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "conformsTo": "http://mlcommons.org/croissant/1.1",
  "name": "PIT-Avail",
  "description": "Point-in-time NBA player availability, 2021-22 to 2025-26: a game-level benchmark with a compliant pregame availability feature (official injury report at a fixed cutoff, timed by the printed report time) and leaky versions (post-game participation, whole-season statistics), plus summary tables. Player-level tables are rebuilt locally from public sources with the repository code; source documents are not redistributed.",
  "license": [
@@ -82,24 +83,30 @@
  "rai:dataBiases": "The public build approximates each roster from box-score appearances with no transaction log, so a player who has left a team stays on its roster until he appears for another team. That raises the leaky F2 feature relative to the main build by about 0.3 to 0.5 \"did not play\" rotation players per team-game, and the share of not-listed players who played reads 58.9% here against 70.6% in the main build. Minutes in the box-score source are whole numbers before 2024-25. Coverage is one league and five seasons, and the accompanying estimates vary across seasons, so a figure estimated on one season need not carry to another.",
  "rai:dataSocialImpact": "The tables hold health-related statuses that the league itself publishes about professional athletes. No private information is added, and the player level, which names individuals, is not distributed. The foreseeable misuses are treating these columns as medical information about an individual, and using the leaky columns as though they had been available before tip-off, which overstates what a forecast can do. Both are stated in the datasheet and in the field-level timing labels.",
  "rai:dataReleaseMaintenancePlan": "Version 1.0.0 of the tables, released with the datasheet, the data dictionary, the source inventories, and the code and tests that rebuild them. ANALYSIS_HISTORY.md records what was planned before each result was known. During blind review the repository is served through an anonymised mirror; a permanent archive with a DOI is deposited on acceptance.",
+ "rai:hasSyntheticData": false,
+ "prov:wasDerivedFrom": [
+  "https://ak-static.cms.nba.com/referee/injury/",
+  "https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores"
+ ],
+ "prov:wasGeneratedBy": "Collection. 23,485 official injury-report PDFs were retrieved between August and September 2026 from the league URL above, covering every game day from October 2021 to April 2026: for each day, every file from midnight Eastern to 90 minutes before the last tip-off, hourly and, from 22 December 2025, quarter-hourly. Each file is recorded with its first-retrieval time, and the SHA-256 of each of the 23,472 files behind a parsed row or team block is published in league/public/sources.csv; league/scripts/fetch_sources.py re-fetches them and verifies every hash. Box scores, final margins and scheduled tip-off times come from the pinned Kaggle dataset (version 515, CC0); nothing is fetched from ESPN or stats.nba.com. Geographic scope: all 30 NBA teams, United States and Canada. Preprocessing. PDFs are parsed by a column-position parser into one row per listed player per report; each report is timed by the as-of time printed in its header rather than by its file name. Duplicate rows are removed per report, game, team and player; a team block counts as filed only if a player row is printed; players the parser attributes to the wrong team are detected by a last-known-team rule and dropped. A team-game takes the report printed last at least six hours before scheduled tip-off, or 90 minutes before where no six-hour report exists. The raw PDFs are left unchanged. league/scripts/rebuild.py and its tests reproduce every released table. Annotation and quality control. No labels were commissioned: the statuses are the league's own and the released columns are computations over them. Automated gates check parsing, and two manual checks were run. Two independent review agents read 39 team-games of 2021-22 and 2022-23 from the PDF images: all 39 Out lists and all 172 player statuses agreed. A human audit of 80 team-games found one parser defect on 2026-09-23, where a reason continuing at the top of a page was attached to the wrong row; the parser was fixed and the whole series re-parsed, which left rows and statuses identical, corrected reason text on 22,518 report rows (1.19%), changed reason_class on 14 rows and changed no estimate in the accompanying paper (results/paper2_parse_verify.json).",
  "distribution": [
   {
    "@type": "cr:FileObject",
    "@id": "bench_games_public",
    "name": "bench_games_public",
    "description": "Game-level benchmark, one row per game",
-   "contentUrl": "data/bench_games_public.csv",
+   "contentUrl": "https://anonymous.4open.science/api/repo/nba-point-in-time-availability-benchmark-B045/file/data/bench_games_public.csv",
    "encodingFormat": "text/csv",
-   "sha256": "1e1adc918c5da1a9722bb737f5f48fb844b032519f82032e866bf947260e65ca"
+   "sha256": "b4577219e55821d10e22bfa4fc1707098a41dbe6255baafc1ea6d182f128d579"
   },
   {
    "@type": "cr:FileObject",
    "@id": "status_table_public",
    "name": "status_table_public",
    "description": "Pregame status versus play, 2023-24 to 2025-26",
-   "contentUrl": "data/status_table_public.csv",
+   "contentUrl": "https://anonymous.4open.science/api/repo/nba-point-in-time-availability-benchmark-B045/file/data/status_table_public.csv",
    "encodingFormat": "text/csv",
-   "sha256": "109851ab9eef705384dad91865026a098e740bcff22bee38f4189bf1ec40e8e7"
+   "sha256": "7cc1323a1b0a0526aeb048e0d2141060fd839a512f53130ca1631e94548c2351"
   }
  ],
  "recordSet": [

@@ -3,7 +3,8 @@
 Format follows Gebru et al., "Datasheets for Datasets" (CACM 2021). Version 1.2 (2026-11-27). Version 1.1 synced the counts and the paper title to the build on the complete
 report series and corrected three numbers carried over from the 4,283-file subset. Version 1.2 states
 which files the release holds and rewrites a note that discussed a rebuild output as though a reader had
-it; no number changed.
+it; no number changed. Version 1.2 also restores the missing "6. Distribution" heading, under which the
+not-redistributed list had been sitting inside section 5 since v1.0.
 Plans and audit reports cited below are in the project repository.
 
 ## 1. Motivation
@@ -283,6 +284,13 @@ changed. The verification counts are in `results/paper2_parse_verify.json`; the 
   The later report is not the earlier one with Out designations added: 236 players Out at the cutoff are not Out
   on the last report we hold (151 of them sat), so the paired cutoff contrast measures the net effect of reading
   the report later.
+
+## 6. Distribution
+**Released:** `data/bench_games_public.csv` and `data/status_table_public.csv`, with the source inventories,
+the code and its tests. The SHA-256 declared for each table in `croissant.json` is of the bytes this
+repository stores and the review mirror serves, which `.gitattributes` keeps identical on every platform.
+
+**Not redistributed:**
 - the player-level table, raw PDFs, box scores and betting lines;
 - reason: the NBA.com Terms of Use (2026-07-13) restrict redistribution and "comprehensive" statistics databases, and
   the Disney/ESPN Terms (2024-05-24) forbid scraping and compiling data collections (
