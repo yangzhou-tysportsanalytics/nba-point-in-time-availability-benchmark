@@ -5,14 +5,14 @@
 Starting validation for file: croissant.json
 ### JSON Format Validation
 ✓
-The URL returned valid JSON.
+The file is valid JSON.
 ### Croissant Schema Validation
 ✓
 The dataset passes Croissant validation.
 ### Responsible AI Metadata
 ✓
 All required Responsible AI metadata fields are present.
-### Records Generation Test (Optional)
+### Records Generation Test
 ✓
 Record set 'games' passed validation.
 Record set 'status_table' passed validation.
@@ -80,7 +80,7 @@ Record set 'status_table' passed validation.
   "url": "https://anonymous.4open.science/r/nba-point-in-time-availability-benchmark-B045",
   "version": "1.0.0",
   "datePublished": "2026-09-22",
-  "citeAs": "PIT-Avail: a point-in-time NBA player availability benchmark, version 1.0.0. Accompanies \"Who Was Really Out? A Point-in-Time NBA Availability Benchmark, and What It Says About Hindsight\" (under review). https://anonymous.4open.science/r/nba-point-in-time-availability-benchmark-B045",
+  "citeAs": "PIT-Avail: a point-in-time NBA player availability benchmark, version 1.0.0. Accompanies a paper under blind review, whose title is withheld until it is published. https://anonymous.4open.science/r/nba-point-in-time-availability-benchmark-B045",
   "creator": {
     "@type": "sc:Organization",
     "name": "Anonymised for review"

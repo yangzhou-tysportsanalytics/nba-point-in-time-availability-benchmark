@@ -11,8 +11,8 @@ Plans and audit reports cited below are in the project repository.
 **Purpose.** NBA game-prediction models often encode player absence using who actually played. That information does
 not exist before tip-off. This dataset records, for every regular-season game from 2021-22 to 2025-26, what the
 official NBA injury report said about each player at a fixed pregame cutoff. It keeps this separate from post-game
-participation, so that models can be trained and evaluated without information leakage. It is also the basis for the
-paper "Who Was Really Out? A Point-in-Time NBA Availability Benchmark, and What It Says About Hindsight".
+participation, so that models can be trained and evaluated without information leakage. It is also the basis for
+the accompanying paper (under review); the title is withheld while review is blind.
 
 **Creators and funding.** [anonymised for review]. No external funding.
 
@@ -209,14 +209,18 @@ changed. The verification counts are in `results/paper2_parse_verify.json`; the 
   0.080–0.311 on the one accepting the fallback; those bounds are analytic rather than bootstrap quantiles and
   treat four rolling-origin estimates as independent draws, so they illustrate how little four seasons settle
   rather than resolving anything. Accepting a 90-minute report where a team had not filed raises the pooled holdout from 4,131
-  games to 4,846 rather than to all of them and gives 0.197 (0.132–0.261); that is
+  games to 4,846 rather than to all of them and gives 0.197 (0.131–0.262); that is
   an operational choice rather than information available six hours out (see the README on how the interval is chosen). Three of the four
   per-season intervals exclude zero; 2022-23 reaches it (0.149, −0.006 to 0.302).
 - **Participation leakage is small on average and largest in 2025-26.** On the 2025-26 holdout, participation (F2) adds an apparent
-  0.166 (0.077–0.255) over the report (F1), a ratio of 1.73; pooled over the four rolling holdouts it is
-  0.059 (0.000–0.118), whose lower bound is zero to within the bootstrap's own Monte-Carlo error: across five seeds at
-  10,000 replicates it runs −0.0017 to 0.0012, above zero in three and below in two. It is not resolved under any
-  reading, and as a statement about a season it is 0.059 (−0.079 to 0.192). Per season only 2025-26's premium is
+  0.166 (0.077–0.255) over the report (F1), a ratio of 1.73. Pooled over the four rolling holdouts it is
+  **0.050 (−0.011 to 0.110) on the benchmark sample**, the 4,131 games this section leads on, and **0.059
+  (0.000–0.118) on the sample that accepts the 90-minute fallback**, 4,846 games. It is not resolved on either.
+  The two lower bounds differ in kind: the fallback's is zero to within the bootstrap's own Monte-Carlo error,
+  since across five seeds at 10,000 replicates it runs −0.0017 to 0.0012, above zero in three and below in two,
+  while the benchmark's −0.011 is not a bound at zero within that error. Averaged over seasons the premium is
+  0.057 (−0.079 to 0.192) on the fallback sample, and the benchmark sample's season-as-unit interval is
+  (−0.095 to 0.188). Per season only 2025-26's premium is
   clear of zero (0.172, 0.087–0.262). A joint test does not resolve that the seasons differ (p = 0.12 under the
   design these are read under); the linear trend of 0.064 per season has an interval that excludes zero (0.004–0.121) but is
   not read as a trend, since the omnibus test does not resolve, four seasons cannot separate a trend from a
@@ -257,8 +261,9 @@ changed. The verification counts are in `results/paper2_parse_verify.json`; the 
   value is positive and clear of zero under both and under that feature as well; the premium is resolved above
   zero under neither. Users building their own valuation should expect the premium's magnitude to move with it.
 - **The public path reproduces the headline.** Running the same pooled rolling design on the released rebuild
-  (4,835 holdout games against 4,846) gives a report value of 0.196 (0.131–0.260) against 0.197 and a premium of
-  0.074 (0.012–0.135) against 0.059.
+  (4,835 holdout games against the fallback sample's 4,846) gives a report value of 0.196 (0.131–0.260) against
+  that sample's 0.197 and a premium of 0.074 (0.012–0.135) against its 0.059. Both figures of this comparison are
+  on the fallback sample, not on the benchmark.
 - **A deflating field.** ESPN's page-embedded injury field makes availability look worthless: 0.258 (0.122–0.399)
   worse than the compliant report.
 - **One kind of absence is followed by the leak.** The difference between the compliant and the leaky feature
@@ -269,11 +274,12 @@ changed. The verification counts are in `results/paper2_parse_verify.json`; the 
   difference of 0.214 (0.068–0.362), which excludes zero under the design these are read under. The other two spread the features just as far apart and show no detectable
   relation to the inflation (−0.047 and −0.081, both intervals including zero). Two tests that do not sort games
   on a component of what they explain (`results/paper2_mechanism4.json`) give the negative half and the positive half. On the
-  headline feature and sample, a retrospective put-back of the absences declared Out after the cutoff whose players
+  headline feature, and on the fallback sample throughout this bullet, a retrospective put-back of the absences
+  declared Out after the cutoff whose players
   did not play is worth 0.070 (0.026–0.115), and the difference that then remains from the participation feature,
   −0.012 (−0.046 to 0.027), is not resolved; adding the late-status absences back is worth 0.001 (−0.020 to
   0.022) and the ones on no report we hold −0.033 (−0.058 to −0.010), against the 0.059 that participation is worth
-  over the same feature. Entering each component as its own regressor instead, so the data chooses its weight rather
+  over the same feature on that same fallback sample. Entering each component as its own regressor instead, so the data chooses its weight rather
   than inheriting the valuation's, keeps the first at 0.069 (0.029–0.109) and leaves the other two with nothing: the
   never-listed component reads −0.013 (−0.025 to −0.000), which a Diebold-Mariano test would call significantly
   worse at p = 0.04 while the Clark-West adjustment puts it at p = 0.83, because a nested model cannot be worse in
